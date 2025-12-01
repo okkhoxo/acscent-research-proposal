@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC'SCENT 신촌 논문 연구 제안</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 120px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(100px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100px);
+        }
+
+        /* Slide Backgrounds */
+        .slide-cover {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .slide-section {
+            background: linear-gradient(180deg, #0d0d0d 0%, #1a1a1a 100%);
+        }
+
+        .slide-content {
+            background: #0a0a0a;
+        }
+
+        .slide-topic1 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%);
+        }
+
+        .slide-topic2 {
+            background: linear-gradient(135deg, #1a2e1a 0%, #1b4e2d 100%);
+        }
+
+        .slide-topic3 {
+            background: linear-gradient(135deg, #2e1a1a 0%, #4e1b2d 100%);
+        }
+
+        /* Typography */
+        .title-mega {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-large {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .title-medium {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .title-small {
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            color: #888;
+            margin-bottom: 40px;
+        }
+
+        .text-body {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .text-small {
+            font-size: 16px;
+            color: #888;
+        }
+
+        /* Labels & Tags */
+        .label {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .label-purple {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .label-green {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .label-orange {
+            background: rgba(249, 115, 22, 0.2);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .label-blue {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+
+        .card-icon.purple {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        }
+
+        .card-icon.green {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        .card-icon.orange {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        }
+
+        .card-icon.blue {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-text {
+            font-size: 16px;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: #888;
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            max-width: 1200px;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 20px 24px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        td {
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Lists */
+        .list {
+            list-style: none;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            font-size: 20px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .list li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            border-radius: 50%;
+            margin-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .list-numbered {
+            counter-reset: item;
+        }
+
+        .list-numbered li::before {
+            counter-increment: item;
+            content: counter(item);
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 0;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .col-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Flow Chart */
+        .flow-chart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 0 auto;
+        }
+
+        .flow-item {
+            padding: 20px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .flow-arrow {
+            font-size: 24px;
+            color: #60a5fa;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 32px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-progress {
+            font-size: 14px;
+            color: #888;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        /* Decorative Elements */
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: #8b5cf6;
+            top: -100px;
+            right: -100px;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #3b82f6;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Slide-specific styles */
+        .content-left {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .content-center {
+            align-items: center;
+            text-align: center;
+        }
+
+        .highlight-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .highlight-box.green {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .highlight-box.orange {
+            background: rgba(249, 115, 22, 0.1);
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide.active .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .slide.active .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .slide.active .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .slide.active .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .slide.active .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        /* Topic Comparison Table */
+        .comparison-table {
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .comparison-table th:first-child,
+        .comparison-table td:first-child {
+            width: 120px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .comparison-table td {
+            vertical-align: top;
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .topic-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .topic-number.t1 { background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); }
+        .topic-number.t2 { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .topic-number.t3 { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+
+        /* Section Divider */
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 100%);
+            border-radius: 2px;
+            margin-bottom: 32px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="presentation" id="presentation">
+
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-cover active" data-slide="1">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="content-center" style="max-width: 1000px;">
+                <span class="label label-purple animate-in delay-1">Research Proposal</span>
+                <h1 class="title-mega animate-in delay-2">AC'SCENT 신촌<br>논문 연구 제안</h1>
+                <p class="subtitle animate-in delay-3">청각-후각 공감각 체험 데이터 기반 실증 연구</p>
+                <div class="animate-in delay-4" style="margin-top: 60px;">
+                    <p style="font-size: 20px; color: #ccc; margin-bottom: 8px;">유재영</p>
+                    <p style="font-size: 16px; color: #888;">지도교수: 이예승 교수님</p>
+                    <p style="font-size: 14px; color: #555; margin-top: 20px;">Korea University · 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Agenda -->
+        <div class="slide slide-section" data-slide="2">
+            <div class="content-center" style="max-width: 1000px;">
+                <span class="label label-blue animate-in delay-1">Agenda</span>
+                <h2 class="title-large animate-in delay-2">목차</h2>
+                <ul class="list list-numbered animate-in delay-3" style="margin-top: 40px;">
+                    <li>연구 배경 및 데이터 개요</li>
+                    <li>AC'SCENT 신촌 소개</li>
+                    <li>주제 1: 청각-후각 교차감각 실증 연구</li>
+                    <li>주제 2: 미디어아트 다중감각 경험 연구</li>
+                    <li>주제 3: 사운드-향 매핑 소비자 행동 연구</li>
+                    <li>세 가지 주제 비교</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Data Overview -->
+        <div class="slide slide-content" data-slide="3">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-blue animate-in delay-1">Data Overview</span>
+                <h2 class="title-large animate-in delay-2">데이터 개요</h2>
+                <p class="subtitle animate-in delay-3">2년간 수집된 대규모 조향 체험 데이터</p>
+
+                <div class="stats-grid animate-in delay-4" style="margin-top: 60px;">
+                    <div class="stat-item">
+                        <div class="stat-number">15,837</div>
+                        <div class="stat-label">총 응답자 수</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">수집 기간 (개월)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">수집 변수</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30</div>
+                        <div class="stat-label">향료 종류</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Data Variables -->
+        <div class="slide slide-content" data-slide="4">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-blue animate-in delay-1">Variables</span>
+                <h2 class="title-medium animate-in delay-2">수집 변수 (14개)</h2>
+
+                <div class="card-grid animate-in delay-3" style="margin-top: 40px; grid-template-columns: repeat(2, 1fr); max-width: 1000px;">
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon blue" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-user-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">인구통계</div>
+                            <div class="card-text">나이, 성별</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon purple" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-flask-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">향 선택</div>
+                            <div class="card-text">향료번호, 향료표시명(30종), 메인노트, 강조향</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon green" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-settings-3-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">조향 설정</div>
+                            <div class="card-text">계절, 향료비율(60/20/20 vs 40/30/30)</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon orange" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-music-2-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">음악장르</div>
+                            <div class="card-text">11개 장르 (인디, K-POP, 팝, 힙합 등)</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon blue" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-gallery-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">전시 선호</div>
+                            <div class="card-text">전시1, 전시2, 전시3 (3가지 향 선택)</div>
+                        </div>
+                    </div>
+                    <div class="card" style="display: flex; align-items: flex-start; gap: 20px; padding: 28px 32px;">
+                        <div class="card-icon purple" style="margin-bottom: 0; flex-shrink: 0; width: 50px; height: 50px; font-size: 24px;"><i class="ri-star-line"></i></div>
+                        <div style="text-align: left;">
+                            <div class="card-title" style="margin-bottom: 6px;">만족도</div>
+                            <div class="card-text">1-5점 척도, 제출시간</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Data Distribution -->
+        <div class="slide slide-content" data-slide="5">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-blue animate-in delay-1">Distribution</span>
+                <h2 class="title-medium animate-in delay-2">주요 분포 현황</h2>
+
+                <div class="two-col animate-in delay-3" style="margin-top: 40px; max-width: 1100px;">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>음악 장르</th>
+                                    <th>응답 수</th>
+                                    <th>비율</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>인디</td><td>3,096</td><td>19.5%</td></tr>
+                                <tr><td>K-POP</td><td>2,792</td><td>17.6%</td></tr>
+                                <tr><td>팝</td><td>2,345</td><td>14.8%</td></tr>
+                                <tr><td>힙합/랩</td><td>1,923</td><td>12.1%</td></tr>
+                                <tr><td>R&B</td><td>1,571</td><td>9.9%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>인기 향료</th>
+                                    <th>응답 수</th>
+                                    <th>비율</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>AC'SCENT 19</td><td>2,256</td><td>14.2%</td></tr>
+                                <tr><td>AC'SCENT 24</td><td>1,388</td><td>8.8%</td></tr>
+                                <tr><td>AC'SCENT 02</td><td>1,340</td><td>8.5%</td></tr>
+                                <tr><td>AC'SCENT 12</td><td>535</td><td>3.4%</td></tr>
+                                <tr><td>AC'SCENT 18</td><td>519</td><td>3.3%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: AC'SCENT Introduction -->
+        <div class="slide slide-section" data-slide="6">
+            <div class="gradient-orb orb-1"></div>
+            <div class="content-center" style="max-width: 1000px;">
+                <span class="label label-purple animate-in delay-1">About</span>
+                <h2 class="title-large animate-in delay-2">AC'SCENT 신촌</h2>
+                <p class="text-body animate-in delay-3" style="max-width: 700px; text-align: center; margin-top: 20px;">
+                    "음악 속 기억과 감정을 향으로 기록하다"
+                </p>
+                <div class="highlight-box animate-in delay-4" style="margin-top: 40px; max-width: 800px;">
+                    <p class="text-body" style="text-align: center;">
+                        <strong>체험형 미디어아트 조향 전시관</strong><br><br>
+                        음악 + 미디어아트 + 향수 제작이 결합된<br>
+                        다중감각 체험 공간
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Experience Flow -->
+        <div class="slide slide-content" data-slide="7">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-purple animate-in delay-1">Experience Flow</span>
+                <h2 class="title-medium animate-in delay-2">체험 프로세스</h2>
+
+                <div class="flow-chart animate-in delay-3" style="margin-top: 60px; justify-content: center;">
+                    <div class="flow-item" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.2) 100%);">
+                        <i class="ri-music-2-line" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        음악 장르 선택<br><small style="color: #888;">청각적 프라이밍</small>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%);">
+                        <i class="ri-gallery-line" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        미디어아트 관람<br><small style="color: #888;">시각적 자극</small>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.2) 100%);">
+                        <i class="ri-flask-line" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        30종 향료 시향<br><small style="color: #888;">후각적 탐색</small>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(234, 88, 12, 0.2) 100%);">
+                        <i class="ri-heart-line" style="font-size: 32px; display: block; margin-bottom: 8px;"></i>
+                        나만의 향수 제작<br><small style="color: #888;">의사결정</small>
+                    </div>
+                </div>
+
+                <p class="text-body animate-in delay-4" style="margin-top: 40px; text-align: center; color: #888;">
+                    이 과정에서 <strong style="color: #fff;">음악(청각) → 향(후각)</strong>의 관계를 실증적으로 분석할 수 있는 데이터 수집
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Topic 1 Title -->
+        <div class="slide slide-topic1" data-slide="8">
+            <div class="gradient-orb orb-1"></div>
+            <div class="content-center">
+                <span class="label label-purple animate-in delay-1">Topic 1</span>
+                <h2 class="title-large animate-in delay-2">청각-후각 교차감각<br>실증 연구</h2>
+                <p class="subtitle animate-in delay-3">Cross-modal Correspondence</p>
+                <div class="highlight-box animate-in delay-4" style="max-width: 800px;">
+                    <p class="text-body" style="text-align: center;">
+                        <strong>영문 제목</strong><br>
+                        Analysis of Scent Preference Patterns by Music Genre:<br>
+                        An Empirical Study of Auditory-Olfactory Cross-modal Correspondence
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Topic 1 - Problem -->
+        <div class="slide slide-content" data-slide="9">
+            <div class="content-left" style="width: 100%; max-width: 1000px;">
+                <span class="label label-purple animate-in delay-1">Topic 1</span>
+                <h2 class="title-medium animate-in delay-2">문제의식</h2>
+                <div class="section-divider animate-in delay-2"></div>
+
+                <div class="animate-in delay-3">
+                    <h3 class="title-small" style="color: #a78bfa;">기존 연구의 한계</h3>
+                    <ul class="list">
+                        <li>소규모 실험실 환경 (n=30~100명 수준)</li>
+                        <li>인위적 실험 세팅으로 생태학적 타당성(ecological validity) 부족</li>
+                        <li>실제 소비 맥락에서의 검증 부재</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box animate-in delay-4" style="margin-top: 32px;">
+                    <h3 class="title-small" style="margin-bottom: 12px;">Research Question</h3>
+                    <p class="text-body">
+                        실제 조향 체험 환경에서 <strong style="color: #fff;">음악 장르 선호가 향 선택에 유의미한 영향</strong>을 미치는가?
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Topic 1 - Structure -->
+        <div class="slide slide-content" data-slide="10">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-purple animate-in delay-1">Topic 1</span>
+                <h2 class="title-medium animate-in delay-2">논문 구조</h2>
+
+                <div class="card-grid card-grid-2 animate-in delay-3" style="margin-top: 40px; max-width: 1000px;">
+                    <div class="card">
+                        <div class="card-title" style="color: #a78bfa;">1. 서론</div>
+                        <div class="card-text">연구 배경, 문제의식, 연구 목적</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #a78bfa;">2. 이론적 배경</div>
+                        <div class="card-text">Cross-modal Correspondence 이론<br>청각-후각 상호작용 선행연구</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #a78bfa;">3. 연구 방법</div>
+                        <div class="card-text">탐색적-기술적 연구 설계<br>대응분석</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title" style="color: #a78bfa;">4-5. 결과 및 결론</div>
+                        <div class="card-text">장르별 향 선호 패턴<br>이론적·실무적 함의</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Topic 2 Title -->
+        <div class="slide slide-topic2" data-slide="11">
+            <div class="gradient-orb orb-2" style="background: #22c55e;"></div>
+            <div class="content-center">
+                <span class="label label-green animate-in delay-1">Topic 2</span>
+                <h2 class="title-large animate-in delay-2">미디어아트 기반<br>다중감각 경험 연구</h2>
+                <p class="subtitle animate-in delay-3">Multisensory Integration</p>
+                <div class="highlight-box green animate-in delay-4" style="max-width: 800px;">
+                    <p class="text-body" style="text-align: center;">
+                        <strong>영문 제목</strong><br>
+                        The Effect of Audio-Visual Stimuli on Olfactory Choice<br>
+                        in Experiential Media Art Spaces
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Topic 2 - Problem -->
+        <div class="slide slide-content" data-slide="12">
+            <div class="content-left" style="width: 100%; max-width: 1000px;">
+                <span class="label label-green animate-in delay-1">Topic 2</span>
+                <h2 class="title-medium animate-in delay-2">문제의식</h2>
+                <div class="section-divider animate-in delay-2" style="background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);"></div>
+
+                <div class="animate-in delay-3">
+                    <h3 class="title-small" style="color: #4ade80;">핵심 질문</h3>
+                    <ul class="list">
+                        <li><strong>시청각 자극이 지배적인 환경</strong>에서 후각적 선택은 어떻게 이루어지는가?</li>
+                        <li>환경 변수(음악, 비주얼, 계절 테마)가 개인의 향 선택에 영향을 미치는가?</li>
+                        <li>미디어아트 공간에서 감각 간 상호작용에 대한 학술적 연구 부족</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box green animate-in delay-4" style="margin-top: 32px;">
+                    <h3 class="title-small" style="margin-bottom: 12px;">이론적 기반</h3>
+                    <p class="text-body">
+                        다중감각 통합(Multisensory Integration) + 체화된 인지(Embodied Cognition)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Topic 2 - Structure -->
+        <div class="slide slide-content" data-slide="13">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-green animate-in delay-1">Topic 2</span>
+                <h2 class="title-medium animate-in delay-2">연구 변수 설계</h2>
+
+                <div class="table-container animate-in delay-3" style="margin-top: 40px; max-width: 1000px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>변수</th>
+                                <th>설명</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong style="color: #4ade80;">환경변수 (시청각)</strong></td>
+                                <td>음악 장르</td>
+                                <td>체험 시 선택한 음악 (11종)</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>계절 테마</td>
+                                <td>선택한 계절감 (봄가을/여름/겨울)</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: #4ade80;">행동변수 (후각)</strong></td>
+                                <td>메인 향료</td>
+                                <td>최종 선택 향료 (30종)</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>향료 비율</td>
+                                <td>60/20/20 vs 40/30/30</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: #4ade80;">결과변수</strong></td>
+                                <td>만족도</td>
+                                <td>체험 만족도 (1-5점)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Topic 3 Title -->
+        <div class="slide slide-topic3" data-slide="14">
+            <div class="gradient-orb orb-1" style="background: #f97316;"></div>
+            <div class="content-center">
+                <span class="label label-orange animate-in delay-1">Topic 3</span>
+                <h2 class="title-large animate-in delay-2">사운드-향 매핑<br>소비자 행동 연구</h2>
+                <p class="subtitle animate-in delay-3">Sensory Marketing Perspective</p>
+                <div class="highlight-box orange animate-in delay-4" style="max-width: 800px;">
+                    <p class="text-body" style="text-align: center;">
+                        <strong>영문 제목</strong><br>
+                        The Relationship between Musical Mood and Scent Preference:<br>
+                        A Sensory Marketing Perspective
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Topic 3 - Problem -->
+        <div class="slide slide-content" data-slide="15">
+            <div class="content-left" style="width: 100%; max-width: 1000px;">
+                <span class="label label-orange animate-in delay-1">Topic 3</span>
+                <h2 class="title-medium animate-in delay-2">문제의식</h2>
+                <div class="section-divider animate-in delay-2" style="background: linear-gradient(90deg, #fb923c 0%, #f97316 100%);"></div>
+
+                <div class="animate-in delay-3">
+                    <h3 class="title-small" style="color: #fb923c;">핵심 질문</h3>
+                    <ul class="list">
+                        <li>소비자가 특정 음악을 들을 때 어떤 향을 선호하는가?</li>
+                        <li>음악-향 매핑(mapping)의 규칙성이 존재하는가?</li>
+                        <li>이러한 매핑이 소비자 만족도에 영향을 미치는가?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box orange animate-in delay-4" style="margin-top: 32px;">
+                    <h3 class="title-small" style="margin-bottom: 12px;">핵심 산출물</h3>
+                    <p class="text-body">
+                        <strong style="color: #fff;">음악-향 매핑 가이드라인</strong> → 감각 마케팅 실무 적용
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 16: Topic 3 - Hypothesis -->
+        <div class="slide slide-content" data-slide="16">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-orange animate-in delay-1">Topic 3</span>
+                <h2 class="title-medium animate-in delay-2">연구 가설</h2>
+
+                <div class="card-grid animate-in delay-3" style="margin-top: 40px; max-width: 1200px;">
+                    <div class="card">
+                        <div class="card-icon orange"><strong>H1</strong></div>
+                        <div class="card-title">장르별 향료 선호 차이</div>
+                        <div class="card-text">음악 장르에 따라 향료 선호에 유의미한 차이가 있다</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon orange"><strong>H2</strong></div>
+                        <div class="card-title">무드 일치와 만족도</div>
+                        <div class="card-text">음악-향 무드 일치 시 만족도가 높다</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon orange"><strong>H3</strong></div>
+                        <div class="card-title">인구통계 조절효과</div>
+                        <div class="card-text">성별, 연령이 음악-향 관계를 조절한다</div>
+                    </div>
+                </div>
+
+                <div class="flow-chart animate-in delay-4" style="margin-top: 40px; max-width: 800px;">
+                    <div class="flow-item">[음악 장르(무드)]</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">[향료 선호]</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-item">[만족도]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Comparison -->
+        <div class="slide slide-section" data-slide="17">
+            <div class="content-center" style="width: 100%;">
+                <span class="label label-blue animate-in delay-1">Comparison</span>
+                <h2 class="title-medium animate-in delay-2">세 가지 주제 비교</h2>
+
+                <div class="table-container comparison-table animate-in delay-3" style="margin-top: 40px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th style="text-align: center;">
+                                    <span class="topic-number t1">1</span> 교차감각
+                                </th>
+                                <th style="text-align: center;">
+                                    <span class="topic-number t2">2</span> 다중감각
+                                </th>
+                                <th style="text-align: center;">
+                                    <span class="topic-number t3">3</span> 감각 마케팅
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>핵심 이론</td>
+                                <td>Cross-modal Correspondence</td>
+                                <td>Multisensory Integration</td>
+                                <td>Sensory Marketing</td>
+                            </tr>
+                            <tr>
+                                <td>학문 분야</td>
+                                <td>인지심리학, 지각심리학</td>
+                                <td>미디어아트, HCI</td>
+                                <td>마케팅, 소비자행동</td>
+                            </tr>
+                            <tr>
+                                <td>주요 산출물</td>
+                                <td>장르-향 상관관계 패턴</td>
+                                <td>다중감각 경험 모델</td>
+                                <td>음악-향 매핑 가이드</td>
+                            </tr>
+                            <tr>
+                                <td>강점</td>
+                                <td style="color: #a78bfa;">이론적 기여도 높음</td>
+                                <td style="color: #4ade80;">공감각/미디어아트 부합</td>
+                                <td style="color: #fb923c;">실무 적용성 높음</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Next Steps -->
+        <div class="slide slide-section" data-slide="18">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="content-center" style="max-width: 900px;">
+                <span class="label label-blue animate-in delay-1">Next Steps</span>
+                <h2 class="title-large animate-in delay-2">다음 단계</h2>
+
+                <ul class="list list-numbered animate-in delay-3" style="margin-top: 40px;">
+                    <li>교수님과 주제 선정 논의</li>
+                    <li>선정된 주제의 선행연구 심층 리뷰</li>
+                    <li>연구 가설 정교화 및 분석 방법 확정</li>
+                    <li>데이터 전처리 및 탐색적 분석</li>
+                    <li>논문 초안 작성</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 19: Thank You -->
+        <div class="slide slide-cover" data-slide="19">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="content-center">
+                <h2 class="title-mega animate-in delay-1">Thank You</h2>
+                <p class="subtitle animate-in delay-2">질문 및 피드백 환영합니다</p>
+                <div class="animate-in delay-3" style="margin-top: 60px;">
+                    <p style="font-size: 18px; color: #ccc; margin-bottom: 8px;">유재영</p>
+                    <p style="font-size: 14px; color: #888;">지도교수: 이예승 교수님</p>
+                    <p style="font-size: 14px; color: #555; margin-top: 20px;">Korea University · 2025</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">
+            <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <span class="nav-progress" id="progress">1 / 20</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+            <i class="ri-arrow-right-s-line"></i>
+        </button>
+    </div>
+
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 19;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progress');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index + 1 < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+            progressText.textContent = `${currentSlide} / ${totalSlides}`;
+
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>

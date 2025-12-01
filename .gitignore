@@ -1,0 +1,13 @@
+# Data files (too large for git)
+*.csv
+
+# System files
+.DS_Store
+d
+
+# Documents
+*.rtf
+*.docx
+
+# Node
+node_modules/
