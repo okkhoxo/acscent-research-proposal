@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숙제 3: 논문 초안 텍스트화 - 유재영</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        .back-btn:hover { color: #fff; }
+
+        .header-title {
+            margin-left: 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 24px 60px;
+        }
+
+        .page-label {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 48px;
+        }
+
+        /* Paper Section Styles */
+        .paper-section {
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .section-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section-title-wrap h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .section-title-wrap span {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Paper Content */
+        .paper-content {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .paper-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 16px;
+            margin-top: 32px;
+        }
+
+        .paper-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .paper-content p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 2;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .paper-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .data-highlight {
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .cite {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-left: 4px solid #8b5cf6;
+            padding: 20px 24px;
+            margin: 24px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .quote-box p {
+            font-style: italic;
+            color: #ddd;
+            margin-bottom: 8px;
+        }
+
+        .quote-box .quote-source {
+            font-size: 13px;
+            color: #888;
+            font-style: normal;
+        }
+
+        /* Data Box */
+        .data-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .data-box-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4ade80;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .data-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .data-box li {
+            font-size: 14px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .data-box li strong {
+            color: #4ade80;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 48px;
+        }
+
+        .toc-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .toc-list a {
+            color: #ccc;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .toc-list a:hover {
+            color: #a78bfa;
+        }
+
+        .toc-list .toc-num {
+            color: #a78bfa;
+            font-weight: 600;
+            min-width: 24px;
+        }
+
+        /* Key Concept Box */
+        .concept-box {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+
+        .concept-box-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .concept-box p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 32px;
+            }
+
+            .paper-content {
+                padding: 24px;
+            }
+
+            .data-box ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="back-btn">
+            <i class="ri-arrow-left-line"></i>
+            뒤로가기
+        </a>
+        <span class="header-title">숙제 3: 논문 초안 텍스트화</span>
+    </header>
+
+    <div class="container">
+        <span class="page-label">Homework 3</span>
+        <h1 class="page-title">논문 초안 텍스트화</h1>
+        <p class="page-desc">구글 슬라이드의 이미지를 넘어, 서론과 이론적 배경의 논리를 글로 써보기</p>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <div class="toc-title">목차</div>
+            <ul class="toc-list">
+                <li><a href="#intro"><span class="toc-num">1</span> 서론: 연구 배경 및 필요성</a></li>
+                <li><a href="#theory"><span class="toc-num">2</span> 이론적 배경</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <section id="intro" class="paper-section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <div class="section-title-wrap">
+                    <h2>서론: 연구 배경 및 필요성</h2>
+                    <span>Introduction: Research Background and Necessity</span>
+                </div>
+            </div>
+
+            <div class="paper-content">
+                <h3>1.1 경험 경제 시대와 감각 마케팅의 부상</h3>
+
+                <p>
+                    21세기 소비자 행동은 단순한 제품 구매를 넘어 <span class="highlight-text">경험 그 자체를 소비</span>하는 방향으로 전환되고 있다.
+                    Pine & Gilmore(1998)가 제시한 '경험 경제(Experience Economy)' 개념은 이제 학술적 담론을 넘어
+                    산업 전반의 핵심 전략으로 자리 잡았다. 특히 2023년 이후 한국 시장에서는 이러한 경험 소비 트렌드가
+                    <span class="highlight-text">팝업 스토어</span>라는 물리적 형태로 폭발적으로 확산되고 있다.
+                </p>
+
+                <div class="data-box">
+                    <div class="data-box-title">
+                        <i class="ri-bar-chart-box-line"></i>
+                        국내 팝업 스토어 시장 현황
+                    </div>
+                    <ul>
+                        <li><strong>3,077개</strong> 2025년 예상 팝업 수</li>
+                        <li><strong>486%</strong> '팝업스토어' 검색량 증가</li>
+                        <li><strong>84.94B USD</strong> 글로벌 체험형 리테일 시장</li>
+                        <li><strong>14.9% CAGR</strong> 2030년까지 연평균 성장률</li>
+                    </ul>
+                </div>
+
+                <p>
+                    이러한 경험 소비의 증가와 함께 <span class="highlight-text">감각 마케팅(Sensory Marketing)</span>에 대한
+                    관심 역시 높아지고 있다. Krishna(2012)는 감각 마케팅을 "소비자의 감각에 관여하여 지각, 판단,
+                    행동에 영향을 미치는 마케팅 활동"으로 정의하며, 오감 중 특히 <span class="highlight-text">후각</span>이
+                    기억과 감정에 가장 직접적으로 연결되는 감각임을 강조했다.
+                </p>
+
+                <h3>1.2 향수 산업과 체험형 공간의 결합</h3>
+
+                <p>
+                    니치 향수 시장의 성장과 함께, 주요 향수 브랜드들은 단순 판매 공간을 넘어
+                    <span class="highlight-text">다중감각 체험 공간</span>을 적극적으로 구축하고 있다.
+                    딥티크(Diptyque)는 2024년 성수동 팝업에서 향수를 젤라또로 변환하여 '후각→미각' 교차감각 체험을 제공했고,
+                    바이레도(Byredo)는 건축 사무소와의 협업을 통해 '공간 예술로서의 향' 경험을 선보였다.
+                </p>
+
+                <p>
+                    그러나 현재까지의 향수 브랜드 체험 공간들은 대부분 <span class="highlight-text">시각 중심</span>의
+                    공간 연출(건축, 아트 전시, 포토존)에 집중하고 있으며, 체험 과정에서 발생하는
+                    소비자 데이터의 <span class="highlight-text">학술적 활용</span>은 전무한 실정이다.
+                    또한 '청각'이라는 감각은 향수 체험 공간에서 거의 활용되지 않고 있다.
+                </p>
+
+                <h3>1.3 연구의 목적과 차별성</h3>
+
+                <p>
+                    본 연구는 <span class="highlight-text">AC'SCENT</span> 신촌점에서 2년간 수집된
+                    <span class="data-highlight">15,837명</span>의 조향 체험 데이터를 분석하여,
+                    <span class="highlight-text">청각-후각 교차감각(Auditory-Olfactory Cross-modal)</span> 체험에서
+                    나타나는 감각 대응 패턴을 실증적으로 규명하고자 한다.
+                </p>
+
+                <div class="quote-box">
+                    <p>"음악을 듣고 향을 선택하는 순간, 소비자는 자신도 모르게 청각 자극을 후각적 언어로 번역하고 있다.
+                    이 번역의 규칙성을 대규모 데이터로 증명할 수 있다면, 그것은 감각 마케팅의 새로운 프레임워크가 될 것이다."</p>
+                    <span class="quote-source">— 연구 가설</span>
+                </div>
+
+                <p>
+                    본 연구의 학술적 차별성은 다음과 같다:
+                </p>
+
+                <div class="concept-box">
+                    <div class="concept-box-title">
+                        <i class="ri-lightbulb-line"></i>
+                        연구의 차별성
+                    </div>
+                    <p>
+                        <strong>1) 대규모 실증 데이터:</strong> 기존 교차감각 연구가 소규모 실험실 환경(n=30~100)에서 진행된 것과 달리,
+                        본 연구는 <span class="data-highlight">15,837명</span>의 실제 소비 맥락 데이터를 활용한다.<br><br>
+                        <strong>2) 생태학적 타당성:</strong> 실험실이 아닌 실제 리테일 환경에서 수집된 데이터로,
+                        소비자 행동의 자연스러운 패턴을 반영한다.<br><br>
+                        <strong>3) 청각-후각 초점:</strong> 대부분의 감각 마케팅 연구가 시각 중심인 것과 달리,
+                        음악 장르와 향료 선택 간의 대응 관계에 집중한다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Theoretical Background -->
+        <section id="theory" class="paper-section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <div class="section-title-wrap">
+                    <h2>이론적 배경</h2>
+                    <span>Theoretical Background</span>
+                </div>
+            </div>
+
+            <div class="paper-content">
+                <h3>2.1 교차감각(Cross-modal) 상호작용의 개념</h3>
+
+                <p>
+                    교차감각(Cross-modal) 상호작용이란 <span class="highlight-text">하나의 감각 자극이 다른 감각의 지각에 영향을 미치는 현상</span>을
+                    말한다. Spence(2011)는 이를 "감각 간의 대화(dialogue between senses)"로 표현하며,
+                    인간의 지각이 단일 감각의 합이 아닌 통합적 처리 과정임을 강조했다.
+                </p>
+
+                <p>
+                    특히 청각과 후각의 상호작용은 신경과학적으로도 그 연결이 확인되어 왔다.
+                    Seo & Hummel(2011)의 연구에 따르면, 특정 음악 장르에 노출된 피험자들은
+                    <span class="highlight-text">일관된 향 선호 패턴</span>을 보였으며, 이는 두 감각이 공유하는
+                    정서적 차원(arousal, valence)에 의해 매개되는 것으로 나타났다.
+                </p>
+
+                <div class="concept-box">
+                    <div class="concept-box-title">
+                        <i class="ri-brain-line"></i>
+                        핵심 개념: 감각 전이(Sensation Transference)
+                    </div>
+                    <p>
+                        Cheskin(1957)이 제안한 '감각 전이' 개념은 한 감각 양식에서 받은 인상이
+                        다른 감각 경험의 평가에 무의식적으로 전이되는 현상을 설명한다.
+                        예를 들어, 클래식 음악이 흐르는 공간에서 와인을 시음할 때 소비자들은
+                        같은 와인을 더 고급스럽게 평가하는 경향이 있다(North, 2012).
+                    </p>
+                </div>
+
+                <h3>2.2 기존 연구의 한계</h3>
+
+                <p>
+                    청각-후각 교차감각에 관한 선행 연구들은 다음과 같은 한계를 가지고 있다:
+                </p>
+
+                <p>
+                    <strong>첫째, 표본 크기의 제한이다.</strong>
+                    Crisinel & Spence(2010)의 연구는 n=30, Seo et al.(2010)의 연구는 n=48로,
+                    대부분의 연구가 <span class="highlight-text">100명 미만</span>의 소규모 표본에 기반하고 있다.
+                    이는 연구 결과의 일반화 가능성을 제한한다.
+                </p>
+
+                <p>
+                    <strong>둘째, 실험실 환경의 인위성이다.</strong>
+                    통제된 실험실에서 제시되는 자극은 실제 소비 맥락과 괴리가 있다.
+                    피험자들은 '실험에 참여한다'는 인식 하에 행동하므로,
+                    <span class="highlight-text">생태학적 타당성(ecological validity)</span>이 낮다.
+                </p>
+
+                <p>
+                    <strong>셋째, 자극의 단순성이다.</strong>
+                    대부분의 연구에서 사용된 청각 자극은 단일 음정이나 짧은 멜로디 조각에 불과하며,
+                    실제 음악 장르의 복합적 특성(템포, 음색, 가사 등)을 반영하지 못한다.
+                </p>
+
+                <h3>2.3 본 연구의 이론적 프레임워크</h3>
+
+                <p>
+                    본 연구는 Spence(2020)의 <span class="highlight-text">'Crossmodal Correspondences'</span> 이론을
+                    기반으로, 음악 장르와 향료 계열 간의 대응 관계를 분석한다.
+                    이 이론에 따르면 교차감각 대응은 다음 세 가지 수준에서 발생한다:
+                </p>
+
+                <div class="data-box">
+                    <div class="data-box-title">
+                        <i class="ri-stack-line"></i>
+                        교차감각 대응의 세 가지 수준 (Spence, 2020)
+                    </div>
+                    <ul>
+                        <li><strong>통계적 대응</strong> 환경에서 함께 발생하는 자극들의 학습</li>
+                        <li><strong>구조적 대응</strong> 감각 양식 간 공유되는 차원(예: 강도)</li>
+                        <li><strong>의미적 대응</strong> 언어적/문화적으로 공유되는 연상</li>
+                    </ul>
+                </div>
+
+                <p>
+                    AC'SCENT의 조향 체험은 소비자가 <span class="highlight-text">음악 장르를 선택</span>한 후
+                    그에 어울리는 향료를 직접 조합하는 과정으로 구성된다.
+                    이 과정에서 소비자는 의식적으로든 무의식적으로든 청각 자극과 후각 자극 간의
+                    '어울림(congruence)'을 판단하게 되며, 이 판단의 패턴이 데이터로 축적된다.
+                </p>
+
+                <div class="quote-box">
+                    <p>"15,837명이 선택한 '음악-향' 조합의 패턴 속에는 개인의 취향을 넘어선
+                    문화적, 신경과학적 규칙성이 존재할 것이다. 이를 발견하는 것이 본 연구의 핵심 목표이다."</p>
+                    <span class="quote-source">— 연구 가설</span>
+                </div>
+
+                <h3>2.4 연구 문제</h3>
+
+                <p>
+                    위의 이론적 논의를 바탕으로, 본 연구는 다음과 같은 연구 문제를 설정한다:
+                </p>
+
+                <p>
+                    <strong>RQ1:</strong> 음악 장르와 향료 계열 선택 간에 <span class="highlight-text">통계적으로 유의미한 대응 패턴</span>이 존재하는가?
+                </p>
+
+                <p>
+                    <strong>RQ2:</strong> 이러한 대응 패턴은 <span class="highlight-text">계절(시각적 테마)</span>에 따라 어떻게 조절되는가?
+                </p>
+
+                <p>
+                    <strong>RQ3:</strong> 발견된 패턴은 기존 교차감각 이론의 예측과 <span class="highlight-text">일치</span>하는가, 혹은 새로운 발견이 있는가?
+                </p>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

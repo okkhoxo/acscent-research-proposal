@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숙제 2: 비교 사례 분석 - 유재영</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        .back-btn:hover { color: #fff; }
+
+        .header-title {
+            margin-left: 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 24px 60px;
+        }
+
+        .page-label {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(249, 115, 22, 0.2);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 48px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #fb923c;
+        }
+
+        /* Brand Cards Grid */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .brand-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .brand-card:hover {
+            border-color: rgba(249, 115, 22, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand-logo.diptyque { background: linear-gradient(135deg, #2d3436 0%, #636e72 100%); }
+        .brand-logo.jomalone { background: linear-gradient(135deg, #dfe6e9 0%, #b2bec3 100%); color: #2d3436; }
+        .brand-logo.aesop { background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); }
+        .brand-logo.tamburins { background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); }
+        .brand-logo.nonfiction { background: linear-gradient(135deg, #00b894 0%, #55efc4 100%); }
+        .brand-logo.byredo { background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%); }
+        .brand-logo.lelabo { background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%); }
+
+        .brand-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .brand-info .brand-origin {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .brand-content p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .feature-tag {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .brand-popup {
+            background: rgba(249, 115, 22, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .brand-popup-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fb923c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-popup-text {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Comparison Table */
+        .comparison-table-container {
+            overflow-x: auto;
+            margin-bottom: 48px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .comparison-table th {
+            background: rgba(249, 115, 22, 0.1);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fb923c;
+        }
+
+        .comparison-table td {
+            font-size: 14px;
+            color: #ccc;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .comparison-table .brand-name {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .check { color: #4ade80; }
+        .cross { color: #f87171; }
+        .partial { color: #fbbf24; }
+
+        /* Differentiation Section */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .diff-card {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(251, 146, 60, 0.05) 100%);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .diff-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .diff-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .diff-card p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .diff-card .highlight {
+            color: #fb923c;
+            font-weight: 600;
+        }
+
+        /* Key Insight Box */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(234, 88, 12, 0.15) 100%);
+            border: 1px solid rgba(249, 115, 22, 0.4);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 48px;
+        }
+
+        .insight-box-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fb923c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .insight-box-content {
+            font-size: 18px;
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .insight-box-content strong {
+            color: #fb923c;
+        }
+
+        /* Sources */
+        .sources {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sources-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 16px;
+        }
+
+        .sources-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .source-link:hover {
+            background: rgba(249, 115, 22, 0.1);
+            border-color: rgba(249, 115, 22, 0.3);
+            color: #fb923c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 32px;
+            }
+
+            .brand-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diff-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="back-btn">
+            <i class="ri-arrow-left-line"></i>
+            뒤로가기
+        </a>
+        <span class="header-title">숙제 2: 비교 사례 분석</span>
+    </header>
+
+    <div class="container">
+        <span class="page-label">Homework 2</span>
+        <h1 class="page-title">비교 사례 분석</h1>
+        <p class="page-desc">타 브랜드 팝업 스토어 이미지 및 운영 방식 분석표 작성 (내 연구와의 차별점 도출)</p>
+
+        <!-- Brand Analysis Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="ri-store-2-line"></i>
+                주요 향수 브랜드 팝업 스토어 사례
+            </h2>
+
+            <div class="brand-grid">
+                <!-- Diptyque -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo diptyque">D</div>
+                        <div class="brand-info">
+                            <h3>딥티크 (Diptyque)</h3>
+                            <span class="brand-origin">프랑스 · 럭셔리 니치 퍼퓸</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>1961년 파리에서 설립된 프랑스 럭셔리 니치 퍼퓸 브랜드. 인테리어 소품숍으로 시작해 향초가 첫 제품이었으며, 열에도 잘 살아남는 짙고 강한 향이 특징. 인공적인 느낌을 배제하고 자연물에서 영감받은 향으로 유명.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">향초 강점</span>
+                            <span class="feature-tag">아트 디렉션</span>
+                            <span class="feature-tag">미각 체험</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-calendar-event-line"></i>
+                                2024년 성수동 아이스크림 팝업
+                            </div>
+                            <div class="brand-popup-text">
+                                인기 향수에서 영감받은 5가지 맛의 젤라또 판매. 여름 향수 '일리오'를 미각화한 백년초 맛 등 <strong>후각→미각</strong> 교차감각 체험 제공. 디스플레이존에서 향수 시향 가능.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jo Malone -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo jomalone">JM</div>
+                        <div class="brand-info">
+                            <h3>조 말론 런던 (Jo Malone)</h3>
+                            <span class="brand-origin">영국 · 에스티로더 그룹</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>바디 오일이 유명한 피부 관리숍이 베이스. 메인 향조를 중심으로 명확한 이름의 향수가 특징. 레이어링(Layering) 콘셉트로 여러 향을 조합해 나만의 향 만들기 제안.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">레이어링</span>
+                            <span class="feature-tag">앤티크 콘셉트</span>
+                            <span class="feature-tag">클래스 운영</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-calendar-event-line"></i>
+                                2024년 성수동 센티드 메멘토 팝업
+                            </div>
+                            <div class="brand-popup-text">
+                                영국 앤티크 숍 콘셉트. 포토 부스, 앤티크 브로치 메이킹 클래스, 포토 파우치 등 <strong>DIY 체험 + 시각적 연출</strong> 중심. 4가지 새 향과 홈 캔들 선보임.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aesop -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo aesop">Ae</div>
+                        <div class="brand-info">
+                            <h3>이솝 (Aesop)</h3>
+                            <span class="brand-origin">호주 · 지속가능 스킨케어</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>1987년 호주 헤어 살롱에서 시작. 전 세계 280개+ 스토어에서 '공간의 시학' 철학 구현. 각 매장을 지역 건축과 문화에 맞춰 현지화하며, 재생 자재 사용으로 지속가능성 추구.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">공간 현지화</span>
+                            <span class="feature-tag">지속가능성</span>
+                            <span class="feature-tag">미니멀 미학</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-store-line"></i>
+                                한국 시그니처 스토어 (8개)
+                            </div>
+                            <div class="brand-popup-text">
+                                가로수길(한지+소나무), 서촌(정자 콘셉트), 성수(흙벽+재생목재), 사운즈 한남(망댕이 가마) 등 <strong>건축적 체험</strong> 중심. '배열과 반복'의 시각 언어 일관 유지.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tamburins -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo tamburins">T</div>
+                        <div class="brand-info">
+                            <h3>탬버린즈 (TAMBURINS)</h3>
+                            <span class="brand-origin">한국 · 젠틀몬스터 계열</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>아이아이컴바인드(젠틀몬스터 모회사)에서 2017년 론칭. 조각품 같은 패키지 디자인과 박물관 같은 플래그십 스토어로 '초감각적 경험 브랜딩' 추구. Z세대 핵심 타깃.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">아트 오브제</span>
+                            <span class="feature-tag">초감각 경험</span>
+                            <span class="feature-tag">SNS 바이럴</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-calendar-event-line"></i>
+                                하베스트 퍼퓸 비누 팝업
+                            </div>
+                            <div class="brand-popup-text">
+                                성수 팝업에서 '수확(Harvest)' 콘셉트의 퍼퓸비누 4종 전시. 비누로 만든 다양한 <strong>조각 오브제 전시</strong>로 시각적 체험 극대화. 이후 더현대 서울에서 연속 팝업 진행.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nonfiction -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo nonfiction">N</div>
+                        <div class="brand-info">
+                            <h3>논픽션 (NONFICTION)</h3>
+                            <span class="brand-origin">한국 · 라이프스타일 뷰티</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>2019년 론칭, 배우 윤계상 부인 차혜영 대표 운영. '핫플 향'의 대명사로 1년 만에 매출 8000만→55억원 급성장. 패션 편집샵 경험 기반의 공간 마케팅 전문성.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">공간 마케팅</span>
+                            <span class="feature-tag">체험형 쇼룸</span>
+                            <span class="feature-tag">세면대 설치</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-calendar-event-line"></i>
+                                2023년 성수 시트러스 팝업
+                            </div>
+                            <div class="brand-popup-text">
+                                야외: 젤라또 부스, 포토매틱, 카페. 실내: 시향 공간, 판매숍, 포토존. <strong>여름 시즌 감각(미각+시각+후각)</strong> 종합 체험. 모든 쇼룸에 세면대 설치로 실제 사용 테스트 가능.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Byredo -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo byredo">B</div>
+                        <div class="brand-info">
+                            <h3>바이레도 (Byredo)</h3>
+                            <span class="brand-origin">스웨덴 · 모던 럭셔리</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>2006년 스웨덴 스톡홀름에서 벤 고햄이 설립. 미니멀한 디자인과 스토리텔링 기반 향수로 유명. 2024년 한국 직진출 후 공격적인 팝업 전략 전개.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">박물관 콘셉트</span>
+                            <span class="feature-tag">건축 컬래버</span>
+                            <span class="feature-tag">셀럽 마케팅</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-calendar-event-line"></i>
+                                2025년 Page Blanche 서울
+                            </div>
+                            <div class="brand-popup-text">
+                                성수 XYZ SEOUL에서 서아키텍스와 컬래버. '빈 페이지' 콘셉트의 <strong>건축적 공간 예술</strong> 전시. 배두나, 이동욱 등 17명 셀럽 참석으로 '성수 향기 핫플'로 바이럴.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Le Labo -->
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <div class="brand-logo lelabo">LL</div>
+                        <div class="brand-info">
+                            <h3>르 라보 (Le Labo)</h3>
+                            <span class="brand-origin">미국(뉴욕) · 장인 퍼퓸</span>
+                        </div>
+                    </div>
+                    <div class="brand-content">
+                        <p>프랑스 그라스에서 탄생, 뉴욕에서 성장한 장인 정신 기반 퍼퓸 브랜드. 각 도시마다 시티 익스클루시브 향수를 출시하며 지역 정체성 강조.</p>
+                        <div class="brand-features">
+                            <span class="feature-tag">시티 익스클루시브</span>
+                            <span class="feature-tag">현장 블렌딩</span>
+                            <span class="feature-tag">라벨 커스텀</span>
+                        </div>
+                        <div class="brand-popup">
+                            <div class="brand-popup-title">
+                                <i class="ri-store-line"></i>
+                                서울 시티 익스클루시브
+                            </div>
+                            <div class="brand-popup-text">
+                                'CITRON 28 Seoul' 서울 한정 향수 출시. 레몬+진저 탑노트, 재스민 미들, 머스크+시더 베이스. <strong>지역 정체성</strong> 기반 마케팅. 매년 8~9월 온라인 구매 가능.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="ri-table-line"></i>
+                브랜드별 체험 요소 비교표
+            </h2>
+
+            <div class="comparison-table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>브랜드</th>
+                            <th>후각 체험</th>
+                            <th>시각 체험</th>
+                            <th>청각 체험</th>
+                            <th>미각 체험</th>
+                            <th>촉각 체험</th>
+                            <th>데이터 수집</th>
+                            <th>개인화 조향</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="brand-name">딥티크</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="check">●</span> 공간 연출</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="check">●</span> 젤라또</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">조 말론</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="check">●</span> 앤티크 연출</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="partial">◐</span> DIY 클래스</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="partial">◐</span> 레이어링 제안</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">이솝</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="check">●</span> 건축 체험</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="check">●</span> 제품 테스트</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">탬버린즈</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="check">●</span> 아트 전시</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="partial">◐</span> 오브제</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">논픽션</td>
+                            <td><span class="check">●</span> 시향+테스트</td>
+                            <td><span class="check">●</span> 포토존</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="partial">◐</span> 카페</td>
+                            <td><span class="check">●</span> 세면대 테스트</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">바이레도</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="check">●</span> 건축 전시</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                        </tr>
+                        <tr>
+                            <td class="brand-name">르 라보</td>
+                            <td><span class="check">●</span> 시향</td>
+                            <td><span class="partial">◐</span> 매장</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="check">●</span> 현장 블렌딩</td>
+                        </tr>
+                        <tr style="background: rgba(249, 115, 22, 0.1);">
+                            <td class="brand-name" style="color: #fb923c;">AC'SCENT</td>
+                            <td><span class="check">●</span> 조향 체험</td>
+                            <td><span class="check">●</span> 미디어아트</td>
+                            <td><span class="check" style="color: #fb923c;">●</span> <strong>음악 연동</strong></td>
+                            <td><span class="cross">○</span> 없음</td>
+                            <td><span class="check">●</span> 직접 조향</td>
+                            <td><span class="check" style="color: #fb923c;">●</span> <strong>15,837건</strong></td>
+                            <td><span class="check" style="color: #fb923c;">●</span> <strong>AI 추천</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="font-size: 13px; color: #666; text-align: center;">
+                <span class="check">●</span> 제공 &nbsp;&nbsp;
+                <span class="partial">◐</span> 부분 제공 &nbsp;&nbsp;
+                <span class="cross">○</span> 미제공
+            </p>
+        </section>
+
+        <!-- AC'SCENT Differentiation -->
+        <section class="section">
+            <h2 class="section-title">
+                <i class="ri-lightbulb-flash-line"></i>
+                AC'SCENT 차별점 분석
+            </h2>
+
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="diff-card-icon">
+                        <i class="ri-music-2-line"></i>
+                    </div>
+                    <h4>청각-후각 교차감각 설계</h4>
+                    <p>
+                        기존 브랜드들은 <span class="highlight">시각 중심</span>의 공간 체험(건축, 아트 전시)에 집중.
+                        AC'SCENT는 <span class="highlight">음악 선택 → 향료 매칭</span>이라는 청각-후각 연결고리를 체계화하여
+                        기존에 없던 교차감각 체험 제공.
+                    </p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="diff-card-icon">
+                        <i class="ri-database-2-line"></i>
+                    </div>
+                    <h4>대규모 실증 데이터 확보</h4>
+                    <p>
+                        기존 연구들은 <span class="highlight">소규모 실험실 연구(n=30~100)</span>에 그침.
+                        AC'SCENT는 <span class="highlight">15,837명의 실제 소비자 조향 데이터</span>를 2년간 수집하여
+                        생태학적 타당성을 갖춘 대규모 실증 연구 가능.
+                    </p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="diff-card-icon">
+                        <i class="ri-pie-chart-line"></i>
+                    </div>
+                    <h4>14개 변수 기반 분석</h4>
+                    <p>
+                        다른 브랜드는 <span class="highlight">체험 데이터를 수집하지 않거나</span> 단순 판매 데이터만 활용.
+                        AC'SCENT는 <span class="highlight">음악 장르, 향료 선택, 계절 테마</span> 등 14개 변수를
+                        대응분석하여 음악-향 매핑의 규칙성 발견 가능.
+                    </p>
+                </div>
+
+                <div class="diff-card">
+                    <div class="diff-card-icon">
+                        <i class="ri-robot-line"></i>
+                    </div>
+                    <h4>AI 기반 개인화 가능성</h4>
+                    <p>
+                        조 말론의 '레이어링', 르 라보의 '현장 블렌딩'은 <span class="highlight">전문가 의존형</span>.
+                        AC'SCENT 데이터는 <span class="highlight">AI 기반 향료 추천 시스템</span> 개발의
+                        학습 데이터로 활용 가능하여 B2B 컨설팅 확장성 보유.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Key Insight -->
+            <div class="insight-box">
+                <div class="insight-box-title">
+                    <i class="ri-focus-3-line"></i>
+                    핵심 차별화 포인트
+                </div>
+                <div class="insight-box-content">
+                    기존 향수 브랜드 팝업 스토어들은 <strong>시각적 체험(건축, 아트, 포토존)</strong>과
+                    <strong>일회성 감각 체험(젤라또, 클래스)</strong>에 집중하며,
+                    체험 데이터의 <strong>학술적 활용</strong>은 전무한 상황입니다.<br><br>
+                    AC'SCENT는 유일하게 <strong>청각(음악) → 후각(향료)</strong>의 교차감각 체험을 설계하고,
+                    이를 <strong>대규모 데이터로 기록·분석</strong>하여 실증적 근거를 확보한 사례입니다.
+                    이는 단순 마케팅을 넘어 <strong>감각 마케팅의 학술적 프레임워크</strong>를 제시할 수 있는 연구 자원입니다.
+                </div>
+            </div>
+        </section>
+
+        <!-- Sources -->
+        <div class="sources">
+            <div class="sources-title">참고 자료</div>
+            <div class="sources-list">
+                <a href="https://www.ktnews.com/news/articleView.html?idxno=134047" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    한국섬유신문 - 딥티크 성수 팝업
+                </a>
+                <a href="https://www.marieclairekorea.com/beauty/2024/03/jo-malone-seongsu/" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    마리끌레르 - 조말론 성수 팝업
+                </a>
+                <a href="https://design.co.kr/article/26091" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    Design+ - 이솝 공간 미학
+                </a>
+                <a href="https://blog.socialmkt.co.kr/968" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    소셜마케팅 - 탬버린즈 팝업
+                </a>
+                <a href="https://plus.hankyung.com/apps/newsinside.view?aid=202306100825b" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    한경 - 논픽션 팝업스토어
+                </a>
+                <a href="https://www.ezyeconomy.com/news/articleView.html?idxno=210262" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    이지경제 - 바이레도 팝업
+                </a>
+                <a href="https://www.openads.co.kr/content/contentDetail?contsId=9971" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    OpenAds - 논픽션 브랜드 분석
+                </a>
+                <a href="https://www.koreaherald.com/article/10451693" target="_blank" class="source-link">
+                    <i class="ri-external-link-line"></i>
+                    Korea Herald - K-Perfume
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

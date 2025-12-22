@@ -1,0 +1,25 @@
+{
+  "name": "korea-univ-acscent-s",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/okkhoxo/acscent-research-proposal.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/okkhoxo/acscent-research-proposal/issues"
+  },
+  "homepage": "https://github.com/okkhoxo/acscent-research-proposal#readme",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^24.31.0"
+  }
+}

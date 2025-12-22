@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>숙제 1: 트렌드 리포트 - 유재영</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        .back-btn:hover { color: #fff; }
+
+        .header-title {
+            margin-left: 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 100px 24px 60px;
+        }
+
+        .page-label {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-desc {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 48px;
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #4ade80;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .stat-source {
+            font-size: 11px;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .data-table th {
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        .data-table td {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .table-container {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .insight-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4ade80;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .insight-text {
+            font-size: 15px;
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        .source-list {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .source-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .source-item {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .source-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+        }
+
+        .source-item a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .source-item a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight { color: #fff; font-weight: 600; }
+        .green { color: #4ade80; }
+
+        .subsection {
+            margin-bottom: 32px;
+        }
+
+        .subsection-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .text-block {
+            font-size: 15px;
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="back-btn">
+            <i class="ri-arrow-left-line"></i>
+            뒤로가기
+        </a>
+        <span class="header-title">숙제 1: 트렌드 리포트</span>
+    </header>
+
+    <div class="container">
+        <span class="page-label">Homework 1</span>
+        <h1 class="page-title">트렌드 리포트</h1>
+        <p class="page-desc">2023~2025년 경험 경제 및 감각 마케팅 트렌드 통계/기사 정리</p>
+
+        <!-- Section 1: 국내 팝업스토어 시장 -->
+        <div class="section">
+            <h2 class="section-title"><i class="ri-store-2-line"></i> 국내 팝업스토어 시장 현황</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">3,077개</div>
+                    <div class="stat-label">2025년 팝업스토어<br>(1~11월)</div>
+                    <div class="stat-source">스위트스팟 리포트</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+79.6%</div>
+                    <div class="stat-label">전년 대비<br>증가율</div>
+                    <div class="stat-source">스위트스팟 리포트</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">33.6%</div>
+                    <div class="stat-label">성수동 집중률<br>(전체의 1/3)</div>
+                    <div class="stat-source">스위트스팟 리포트</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20조원</div>
+                    <div class="stat-label">국내 캐릭터<br>시장 규모</div>
+                    <div class="stat-source">한국콘텐츠진흥원</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title"><i class="ri-lightbulb-line"></i> 연구 타당성 포인트</div>
+                <div class="insight-text">
+                    스위트스팟에 따르면, 2025년 팝업스토어는 <span class="highlight">브랜드와 소비자가 일상적으로 만나는 상시적 마케팅 채널</span>로
+                    자리잡았으며, 소비자들은 팝업 방문을 <span class="highlight">카페·전시·맛집 투어처럼 자연스러운 여가 활동</span>으로 인식.
+                    AC'SCENT는 이 트렌드의 정점에 있는 <span class="green">다중감각 체험 공간</span>임.
+                </div>
+            </div>
+
+            <div class="source-list">
+                <div class="source-title">출처</div>
+                <div class="source-item"><a href="https://www.sweetspot.co.kr/blog/?idx=163862305&bmode=view" target="_blank">2025년 1월 팝업스토어 트렌드 총정리 - 스위트스팟</a></div>
+                <div class="source-item"><a href="https://www.newstap.co.kr/news/articleView.html?idxno=230933" target="_blank">2024 팝업스토어 트렌드 리포트 - 뉴스탭</a></div>
+                <div class="source-item"><a href="https://openads.co.kr/content/contentDetail?contsId=15043" target="_blank">2025 팝업스토어 전망: 데이터로 보는 성공 전략 - 오픈애즈</a></div>
+            </div>
+        </div>
+
+        <!-- Section 2: MZ세대 경험 소비 트렌드 -->
+        <div class="section">
+            <h2 class="section-title"><i class="ri-user-heart-line"></i> MZ세대 경험 소비 트렌드</h2>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>지표</th>
+                            <th>2014년</th>
+                            <th>2024년</th>
+                            <th>변화</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>30대 이하 외식·숙박 비중</strong></td>
+                            <td>기준</td>
+                            <td>-</td>
+                            <td>+3.1%p 증가</td>
+                        </tr>
+                        <tr>
+                            <td><strong>30대 이하 오락·문화 비중</strong></td>
+                            <td>기준</td>
+                            <td>-</td>
+                            <td>+3.1%p 증가</td>
+                        </tr>
+                        <tr>
+                            <td><strong>30대 이하 식비 비중</strong></td>
+                            <td>기준</td>
+                            <td>-</td>
+                            <td>-3.9%p 감소</td>
+                        </tr>
+                        <tr>
+                            <td><strong>직접 스포츠 참여율 (20-30대)</strong></td>
+                            <td>기준</td>
+                            <td>-</td>
+                            <td>-30% 감소</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">58%</div>
+                    <div class="stat-label">여행 브이로그 시청이<br>실제 여행만큼 만족</div>
+                    <div class="stat-source">한국보건사회연구원</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2배↑</div>
+                    <div class="stat-label">e스포츠/프로스포츠<br>관람률 증가</div>
+                    <div class="stat-source">국민체육진흥공단 2024</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">68.6%</div>
+                    <div class="stat-label">MZ세대 무신사<br>구매 경험</div>
+                    <div class="stat-source">대학내일20대연구소</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">경험</div>
+                    <div class="stat-label">소유보다 경험에서<br>오는 즐거움 추구</div>
+                    <div class="stat-source">서울대 소비트렌드분석센터</div>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title"><i class="ri-lightbulb-line"></i> MZ세대 소비 특성</div>
+                <div class="insight-text">
+                    KDI 분석에 따르면, MZ세대는 <span class="highlight">여행, 미식, 디지털 콘텐츠 소비가 일상화</span>되어
+                    식비 지출은 줄이면서 <span class="highlight">오락·문화 지출은 급증</span>하는 양상을 보임.
+                    이는 <span class="green">"경험 소비"와 "가치 소비"</span>를 동시에 추구하는 MZ세대의 특성을 반영함.
+                </div>
+            </div>
+
+            <div class="source-list">
+                <div class="source-title">출처</div>
+                <div class="source-item"><a href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000195412" target="_blank">세대별 소비성향 변화와 시사점 - KDI 경제정보센터</a></div>
+                <div class="source-item"><a href="https://www.20slab.org/Archives/38668" target="_blank">라이프스타일 품목 소비 기획조사 2024 - 대학내일20대연구소</a></div>
+                <div class="source-item"><a href="https://www2.deloitte.com/content/dam/Deloitte/kr/Documents/esg-center/2024/gen-z-millennial-survey-2024-report.pdf" target="_blank">글로벌 2024 MZ세대 서베이 - 딜로이트</a></div>
+            </div>
+        </div>
+
+        <!-- Section 3: 교차감각 연구 -->
+        <div class="section">
+            <h2 class="section-title"><i class="ri-flask-line"></i> 교차감각(Cross-modal) 연구</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">Bouba</div>
+                    <div class="stat-label">둥근 모양 ↔ 둥근 소리<br>교차감각 대응</div>
+                    <div class="stat-source">Köhler Effect</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Kiki</div>
+                    <div class="stat-label">뾰족한 모양 ↔ 날카로운 소리<br>교차감각 대응</div>
+                    <div class="stat-source">Köhler Effect</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">#1</div>
+                    <div class="stat-label">후각: 기억/감정과<br>가장 직접 연결된 감각</div>
+                    <div class="stat-source">Krishna, 2012</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1,189</div>
+                    <div class="stat-label">Scopus/WoS 기반<br>감각 마케팅 논문</div>
+                    <div class="stat-source">1985-2024, Bibliometric</div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">국내 교차감각 연구</div>
+                <div class="text-block">
+                    한국심리학회지에 발표된 연구에 따르면, <span class="highlight">교차양태 관련성(Cross-modal correspondence)</span>이란
+                    서로 다른 감각 양태에 존재하는 자극 속성들 간의 <span class="highlight">비무선적인 연합</span>을 의미함.
+                    대부분의 참가자들은 둥근 모양을 'maluma/bouba', 뾰족한 모양을 'takete/kiki'라고 명명하는 경향을 보이며,
+                    이는 <span class="green">언어와 문화를 초월한 보편적 현상</span>임.
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title"><i class="ri-lightbulb-line"></i> AC'SCENT 차별점</div>
+                <div class="insight-text">
+                    기존 교차감각 연구는 <span class="highlight">소규모 실험실 환경(n=30~100)</span>에서 진행.
+                    AC'SCENT는 소비자가 <span class="highlight">직접 음악을 선택하고, 그에 맞는 향을 조합</span>하는
+                    <span class="green">실제 소비 맥락의 현장 데이터</span>를 제공. 15,837건의 데이터는
+                    청각-후각 간 <span class="green">"교차감각 대응 패턴"</span> 연구의 실증 자료가 됨.
+                </div>
+            </div>
+
+            <div class="source-list">
+                <div class="source-title">출처</div>
+                <div class="source-item"><a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE07505706" target="_blank">Cross-modal Correspondence Between Acoustic Feature and Shape - 한국심리학회지</a></div>
+                <div class="source-item"><a href="https://kiss.kstudy.com/thesis/thesis-view.asp?key=3603563" target="_blank">청각과 시각의 교차감각 매핑에 의한 소리 시각화 연구 - 한국디자인포럼</a></div>
+                <div class="source-item"><a href="https://hbr.org/2015/03/the-science-of-sensory-marketing" target="_blank">The Science of Sensory Marketing - Harvard Business Review</a></div>
+                <div class="source-item"><a href="https://www.nature.com/articles/s41598-022-25614-3" target="_blank">Cross-modal correspondence between auditory pitch and visual elevation - Scientific Reports</a></div>
+            </div>
+        </div>
+
+        <!-- Section 4: 국내 향수 시장 -->
+        <div class="section">
+            <h2 class="section-title"><i class="ri-drop-line"></i> 국내 향수 시장 트렌드</h2>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">7,930억</div>
+                    <div class="stat-label">국내 향수 시장 규모<br>(2022)</div>
+                    <div class="stat-source">유로모니터</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+31.4%</div>
+                    <div class="stat-label">3년간 성장률<br>(2019→2022)</div>
+                    <div class="stat-source">유로모니터</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1조원</div>
+                    <div class="stat-label">2025년<br>시장 전망</div>
+                    <div class="stat-source">유로모니터</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">17.5조</div>
+                    <div class="stat-label">국내 화장품<br>생산액 (2024)</div>
+                    <div class="stat-source">식품의약품안전처</div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">스몰 럭셔리와 니치 향수</div>
+                <div class="text-block">
+                    불경기 속 <span class="highlight">'스몰 럭셔리'</span>를 찾는 소비자들이 증가하면서 향수 시장이 급성장.
+                    MZ세대의 스몰 럭셔리 추구 현상으로 고급 향수 시장은 <span class="highlight">안정적 성장세</span> 유지.
+                    향수 브랜드 평판 2024년 순위: <span class="green">1위 샤넬, 2위 조말론, 3위 딥디크</span>.
+                </div>
+            </div>
+
+            <div class="subsection">
+                <div class="subsection-title">주요 팝업스토어 사례</div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>브랜드</th>
+                                <th>팝업 컨셉</th>
+                                <th>특징</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>딥티크 (Diptyque)</strong></td>
+                                <td>아이스크림 숍 테마 (2024 여름)</td>
+                                <td>향수와 젤라토 연결, 포토존, 럭키드로우</td>
+                            </tr>
+                            <tr>
+                                <td><strong>탬버린즈 (TAMBURINS)</strong></td>
+                                <td>갤러리형 매장</td>
+                                <td>아방가르드 전시, 조각 작품과 향의 결합</td>
+                            </tr>
+                            <tr>
+                                <td><strong>아모레퍼시픽</strong></td>
+                                <td>House of Perfumers (2023)</td>
+                                <td>북촌, 조향 과정 체험 공간</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-title"><i class="ri-lightbulb-line"></i> 기존 사례의 한계 vs AC'SCENT</div>
+                <div class="insight-text">
+                    기존 향수 팝업스토어는 <span class="highlight">브랜드 홍보/판매</span>가 주 목적이며,
+                    수집된 데이터는 방문자 수, 매출 정도에 그침. AC'SCENT는 <span class="green">14개 변수</span>
+                    (음악 장르, 향료 선택, 계절, 만족도 등)를 체계적으로 수집하여
+                    <span class="highlight">청각-후각 교차감각 관계를 실증 분석</span>할 수 있는 유일한 데이터셋.
+                </div>
+            </div>
+
+            <div class="source-list">
+                <div class="source-title">출처</div>
+                <div class="source-item"><a href="https://cosinkorea.com/mobile/article.html?no=29365" target="_blank">국내 향수 시장을 분석하다 - 코스인코리아</a></div>
+                <div class="source-item"><a href="https://m.dxtimes.co.kr/news/view/1065613489213595" target="_blank">국내 향수 시장, 2025년 1조원 규모 성장 전망 - DX타임즈</a></div>
+                <div class="source-item"><a href="https://www.beautynury.com/news/view/101588/cat/10" target="_blank">'스몰 럭셔리' 열풍에... 고급 향수 시장 확대 - 뷰티누리</a></div>
+                <div class="source-item"><a href="https://cosmorning.com/news/article.html?no=50594" target="_blank">식품의약품안전처 발표 2024년 화장품 산업 현황 분석 - 코스모닝</a></div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="section">
+            <h2 class="section-title"><i class="ri-file-text-line"></i> 논문 서론에 활용할 핵심 요약</h2>
+
+            <div class="insight-box" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%); border-color: rgba(139, 92, 246, 0.3);">
+                <div class="insight-title" style="color: #a78bfa;"><i class="ri-draft-line"></i> 서론 작성용 핵심 문장</div>
+                <div class="insight-text">
+                    <p style="margin-bottom: 12px;">1. 국내 팝업스토어 시장은 2025년 <span class="highlight">3,077개</span>로 전년 대비 79.6% 급증하며, 브랜드와 소비자가 만나는 <span class="highlight">상시적 마케팅 채널</span>로 자리잡음 (스위트스팟).</p>
+                    <p style="margin-bottom: 12px;">2. KDI 분석에 따르면, MZ세대는 식비 지출은 줄이면서 <span class="highlight">오락·문화 지출은 +3.1%p 급증</span>하여 경험 소비를 추구함 (통계청 가계동향조사).</p>
+                    <p style="margin-bottom: 12px;">3. 국내 향수 시장은 <span class="highlight">7,930억원 (2022)</span>에서 2025년 <span class="highlight">1조원 돌파</span> 전망이며, 기존 팝업스토어는 <span class="highlight">체계적인 데이터 수집이 부재</span>함 (유로모니터).</p>
+                    <p>4. AC'SCENT 신촌은 2년간 <span class="highlight">15,837건</span>의 다중감각 체험 데이터를 수집한 유일한 사례로, 청각-후각 교차감각 연구의 <span class="green">생태학적 타당성</span>을 확보할 수 있다.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

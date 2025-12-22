@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>논문 구조 1차 - 유재영</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+        }
+
+        .header-title {
+            margin-left: 24px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            height: 100vh;
+            padding-top: 60px;
+        }
+
+        /* PDF Panel */
+        .pdf-panel {
+            flex: 1;
+            background: #111;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        .pdf-embed {
+            flex: 1;
+            width: 100%;
+        }
+
+        .pdf-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Feedback Panel */
+        .feedback-panel {
+            width: 500px;
+            background: #0a0a0a;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feedback-content {
+            padding: 24px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .feedback-section {
+            margin-bottom: 32px;
+        }
+
+        .feedback-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-section-title i {
+            color: #a78bfa;
+        }
+
+        .feedback-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .feedback-card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+
+        .feedback-card-text {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .checklist li i {
+            color: #4ade80;
+            margin-top: 2px;
+        }
+
+        /* Key Message Box */
+        .key-message {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .key-message-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a78bfa;
+            margin-bottom: 8px;
+        }
+
+        .key-message-text {
+            font-size: 16px;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 24px;
+        }
+
+        .tip-box-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4ade80;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tip-box-text {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .pdf-panel {
+                height: 50vh;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .feedback-panel {
+                width: 100%;
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="back-btn">
+            <i class="ri-arrow-left-line"></i>
+            뒤로가기
+        </a>
+        <span class="header-title">논문 구조 1차</span>
+    </header>
+
+    <div class="main-container">
+        <!-- PDF Panel -->
+        <div class="pdf-panel">
+            <div class="panel-header">
+                <span class="panel-title"><i class="ri-file-pdf-line"></i> 논문 구조</span>
+            </div>
+            <div class="pdf-embed">
+                <iframe src="paper-structure-v1.pdf"></iframe>
+            </div>
+        </div>
+
+        <!-- Feedback Panel -->
+        <div class="feedback-panel">
+            <div class="panel-header">
+                <span class="panel-title"><i class="ri-chat-3-line"></i> 교수님 피드백</span>
+            </div>
+
+            <div class="feedback-content">
+                <!-- Key Message -->
+                <div class="key-message">
+                    <div class="key-message-title">핵심 요구사항</div>
+                    <div class="key-message-text">
+                        <strong>"내 연구의 타당성(왜 하는가?)"</strong>과 <strong>"결론의 가치(그래서 뭐가 남는가?)"</strong>를 대규모 데이터와 트렌드 분석으로 증명하라.
+                    </div>
+                </div>
+
+                <!-- Section 1 -->
+                <div class="feedback-section">
+                    <div class="feedback-section-title">
+                        <i class="ri-number-1"></i> 연구 배경 및 필요성 (타당성 확보)
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">트렌드 분석 데이터화</div>
+                        <div class="feedback-card-text">
+                            2023년~2025년 사이의 <span class="highlight">경험형 미디어아트 공간 및 팝업 스토어 확산 트렌드</span>를 뉴스 기사 클러스터링이나 통계 자료로 정리할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">현존 사례 분석</div>
+                        <div class="feedback-card-text">
+                            기존 향수 브랜드의 팝업 스토어 사례들을 조사하고, 그들이 가진 <span class="highlight">한계(단순 체험, 데이터 부재 등)</span>를 지적하며 내 연구의 변별력을 강조할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">텍스트 구체화</div>
+                        <div class="feedback-card-text">
+                            "요즘 유행이다"라는 막연한 설명 대신, 수집된 <span class="highlight">15,837건의 대규모 데이터</span>가 가지는 학술적 가치와 생태학적 타당성을 논리적으로 서술할 것.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="feedback-section">
+                    <div class="feedback-section-title">
+                        <i class="ri-number-2"></i> 이론적 배경 및 레퍼런스 (근거 강화)
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">국내외 사례 조사</div>
+                        <div class="feedback-card-text">
+                            '감각 전이' 및 '교차감각(Cross-modal)'과 관련한 학술적 레퍼런스를 <span class="highlight">국내와 해외 사례로 나누어</span> 심층 조사할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">기존 연구의 한계 지적</div>
+                        <div class="feedback-card-text">
+                            기존의 <span class="highlight">소규모 실험실 연구(n=30~100)</span>들이 실제 소비 맥락을 반영하지 못했다는 점을 선행연구 리뷰를 통해 논리적으로 비판할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">시각 요소의 포지셔닝</div>
+                        <div class="feedback-card-text">
+                            디자인학회 투고를 위해 '미디어아트 시각 자극'을 맥락(Context)으로 넣되, 이번 논문에서는 <span class="highlight">'청각-후각' 대응 패턴에 집중</span>하여 하나씩 완성해 나가는 전략을 취할 것.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="feedback-section">
+                    <div class="feedback-section-title">
+                        <i class="ri-number-3"></i> 연구 방법 및 데이터 분석
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">분석 방법의 명확화</div>
+                        <div class="feedback-card-text">
+                            2년간 수집된 <span class="highlight">14개 변수</span>(음악 장르, 향료 선택, 계절 테마 등)를 바탕으로 대응분석(Correspondence Analysis)을 실시하여 음악-향 매핑의 규칙성을 증명할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">시청각 맥락 활용</div>
+                        <div class="feedback-card-text">
+                            미디어아트의 비주얼 요소와 계절 설정이 향 선택이라는 <span class="highlight">'사용자 행동'에 어떤 조절 효과</span>를 주었는지 데이터로 보여줄 것.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 -->
+                <div class="feedback-section">
+                    <div class="feedback-section-title">
+                        <i class="ri-number-4"></i> 결론 및 논의 (연구의 성과)
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">End Picture(결과물) 정의</div>
+                        <div class="feedback-card-text">
+                            이 논문을 읽는 사람이 <span class="highlight">"아, 이 데이터를 보니 음악과 향을 이렇게 매핑하면 되겠구나"</span>라고 느낄 수 있는 실무 가이드라인을 제시할 것.
+                        </div>
+                    </div>
+
+                    <div class="feedback-card">
+                        <div class="feedback-card-title">향후 확장성</div>
+                        <div class="feedback-card-text">
+                            본 연구가 단순한 학술 논문을 넘어, 향후 <span class="highlight">B2B 감각 마케팅 컨설팅</span>이나 <span class="highlight">AI 기반 향료 추천 시스템</span> 등으로 어떻게 확장될 수 있는지 타당성을 부여할 것.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist -->
+                <div class="feedback-section">
+                    <div class="feedback-section-title">
+                        <i class="ri-checkbox-circle-line"></i> 다음 주 월요일까지의 숙제
+                    </div>
+
+                    <ul class="checklist">
+                        <li>
+                            <i class="ri-checkbox-blank-circle-line"></i>
+                            <span><strong>트렌드 리포트 작성</strong>: 2023~2025년 경험 경제 및 감각 마케팅 트렌드 통계/기사 정리</span>
+                        </li>
+                        <li>
+                            <i class="ri-checkbox-blank-circle-line"></i>
+                            <span><strong>비교 사례 분석</strong>: 타 브랜드 팝업 스토어 이미지 및 운영 방식 분석표 작성 (내 연구와의 차별점 도출)</span>
+                        </li>
+                        <li>
+                            <i class="ri-checkbox-blank-circle-line"></i>
+                            <span><strong>논문 초안 텍스트화</strong>: 구글 슬라이드의 이미지를 넘어, 서론과 이론적 배경의 논리를 글로 써보기</span>
+                        </li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
